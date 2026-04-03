@@ -101,6 +101,19 @@ https://github.com/base76-research-lab/NoUse.wiki.git
 
 ---
 
+## Contact
+
+Questions, ideas, or just want to talk about the project?
+
+| | |
+|--|--|
+| 𝕏 / Twitter | [@Q_for_qualia](https://x.com/Q_for_qualia) |
+| LinkedIn | [bjornshomelab](https://www.linkedin.com/in/bjornshomelab/) |
+| Email | bjorn@base76research.com |
+| Issues | [GitHub Issues](https://github.com/base76-research-lab/NoUse/issues) |
+
+---
+
 ## Code of conduct
 
 Be direct and constructive. This is a research project — disagreement about methodology is expected and welcome. Personal attacks are not.

@@ -63,3 +63,14 @@ context = brain.query("your question").context_block()
 - **GitHub:** [base76-research-lab/NoUse](https://github.com/base76-research-lab/NoUse)
 - **License:** MIT — Björn Wikström / Base76 Research Lab
 
+---
+
+## Contact
+
+| | |
+|--|--|
+| 𝕏 / Twitter | [@Q_for_qualia](https://x.com/Q_for_qualia) |
+| LinkedIn | [bjornshomelab](https://www.linkedin.com/in/bjornshomelab/) |
+| Email | bjorn@base76research.com |
+| Issues | [GitHub Issues](https://github.com/base76-research-lab/NoUse/issues) |
+
