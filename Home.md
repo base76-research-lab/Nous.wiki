@@ -1,5 +1,7 @@
 # Welcome to the Nouse Wiki
 
+![alt](https://github.com/base76-research-lab/NoUse/blob/main/IMG/Nouse.png)
+
 Nouse (νοῦς, Greek: mind) is a persistent, self-growing knowledge graph that attaches to any LLM as a domain memory substrate.
 It works with any model — @OpenAI, @Anthropic, @Groq, @Cerebras, @Ollama, or anything local.
 
