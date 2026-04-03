@@ -1,43 +1,65 @@
-# Welcome to the Nouse Wiki
+# Home
 
-![alt](https://github.com/base76-research-lab/NoUse/blob/main/IMG/Nouse.png)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/base76-research-lab/NoUse/main/IMG/Nouse.png" width="180" alt="Nouse logo"/>
+</p>
 
-Nouse (νοῦς, Greek: mind) is a persistent, self-growing knowledge graph that attaches to any LLM as a domain memory substrate.
-It works with any model — @OpenAI, @Anthropic, @Groq, @Cerebras, @Ollama, or anything local.
+**Nouse** (νοῦς, Greek: *mind*) is a persistent, self-growing knowledge graph that attaches to any LLM as a domain memory substrate.
 
-# Why Nouse exists
-LLMs are powerful but stateless. Every conversation starts from zero. Nouse solves this by maintaining a typed, weighted knowledge graph that grows continuously from your documents, conversations, and research — and injects structured context into any LLM prompt at query time.
+Works with any model — OpenAI, Anthropic, Groq, Cerebras, Ollama, or anything local.
 
-The effect is not about retrieval. It is about disambiguation — a small, precise memory signal redirects the model's existing priors onto the correct frame.
+---
 
-We call this the Intent Disambiguation Effect.
+## The result that motivated this
 
-# The result that motivated this: 
+| Model | Memory | Score | Questions |
+|-------|--------|------:|----------:|
+| llama3.1-8b | — | 46% | 60 |
+| llama-3.3-70b | — | 47% | 60 |
+| **llama3.1-8b** | **✓ Nouse** | **96%** | **60** |
 
-## Model	Memory	Score
-llama3.1-8b	> ✗	46%
-llama-3.3-70b	✗	47%
-llama3.1-8b	✓ Nouse	96%
+An 8B model with Nouse outperforms a 70B model without it.
 
-60 domain-specific questions. Same prompt. The only variable was memory.
+The effect is not about retrieval. It is about **disambiguation** — a small, precise memory signal redirects the model's existing priors onto the correct frame. We call this the **Intent Disambiguation Effect**.
 
-→ See [[https://github.com/base76-research-lab/NoUse/blob/main/eval/RESULTS.md]] for full methodology and results.
+→ [[Benchmark]] — full methodology and how to reproduce
 
-# Quick start
+---
 
+## Quick start
+
+```bash
+pip install nouse
+```
+
+```python
 import nouse
+
 brain = nouse.attach()
-
 context = brain.query("your question").context_block()
-# inject context into your LLM prompt
+# inject context into any LLM prompt
+```
 
-→ See [[[getting strated](https://github.com/base76-research-lab/NoUse?tab=readme-ov-file)]] for a complete walkthrough.
+→ [[Getting Started]] — complete walkthrough including daemon setup
 
+---
 
-# Links
-PyPI: [pypi.org/project/nouse](vscode-file://vscode-app/snap/code/230/usr/share/code/resources/app/out/vs/code/electron-browser/workbench/workbench.html)
+## Wiki pages
 
-GitHub: [base76-research-lab/NoUse](vscode-file://vscode-app/snap/code/230/usr/share/code/resources/app/out/vs/code/electron-browser/workbench/workbench.html)
+| Page | Description |
+|------|-------------|
+| [[Getting Started]] | Install, daemon setup, first query |
+| [[Architecture]] | Knowledge graph, Hebbian learning, NightRun |
+| [[Benchmark]] | Full results, methodology, how to reproduce |
+| [[Intent Disambiguation Effect]] | The theory behind the results |
+| [[Contributing]] | How to contribute domain question banks |
+| [[FAQ]] | Common questions |
 
-License: MIT — Björn Wikström / Base76 Research Lab
+---
+
+## Links
+
+- **PyPI:** [pypi.org/project/nouse](https://pypi.org/project/nouse/)
+- **GitHub:** [base76-research-lab/NoUse](https://github.com/base76-research-lab/NoUse)
+- **License:** MIT — Björn Wikström / Base76 Research Lab
 
