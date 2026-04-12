@@ -6,7 +6,7 @@ Evaluating `Nous` with standard LLM benchmarks would be like measuring the sweet
 
 Benchmarks such as MMLU, ARC, and HumanEval are valid instruments for language models. They ask whether a system produces the statistically expected answer at a given moment.
 
-That is not the whole question for `Nous`.
+That is not the whole question for `Nous`. In this framing, the model is the larynx; the epistemic substrate is the thing that must be measured.
 
 `Nous` is a **persistent epistemic substrate**. It changes its internal structure through learning, maintains graded uncertainty, preserves or revises beliefs across time, and runs a continuous cognitive loop between interactions. The relevant benchmark question is therefore not only:
 

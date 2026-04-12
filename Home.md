@@ -4,9 +4,11 @@
   <img src="nous-logo.svg" width="220" alt="Nous logo"/>
 </p>
 
-**Nous** (νοῦς, Greek: *mind* / *active intellect*) is a persistent epistemic substrate for LLMs.
+**Nous** (νοῦς, Greek: *mind* / *active intellect*) is a persistent epistemic substrate for AI.
 
 It is not just a wrapper around model output. It is a system that stores typed relations, maintains graded uncertainty, evolves structurally across time, and carries memory between interactions.
+
+Language models are the larynx in this picture, not the mind.
 
 ## Why this category is different
 
