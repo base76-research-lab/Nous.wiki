@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for your interest in contributing to Nouse.
+Thank you for your interest in contributing to Nous.
 
 The most valuable contribution right now is **domain-specific question banks** — the benchmark needs to be validated across many domains before the Intent Disambiguation Effect can be considered well-established.
 
@@ -38,8 +38,8 @@ A good question requires knowing *how* two concepts relate, not just *what* they
 ### 1. Fork the repository
 
 ```bash
-git clone https://github.com/base76-research-lab/NoUse
-cd NoUse
+git clone https://github.com/base76-research-lab/Nous
+cd Nous
 pip install -e ".[dev]"
 ```
 
@@ -73,7 +73,7 @@ Include your results in `eval/RESULTS.md` and open a PR. We review all contribut
 
 ### Bug reports
 
-Open an issue at [github.com/base76-research-lab/NoUse/issues](https://github.com/base76-research-lab/NoUse/issues).
+Open an issue at [github.com/base76-research-lab/Nous/issues](https://github.com/base76-research-lab/Nous/issues).
 
 Include:
 - Python version
@@ -96,7 +96,7 @@ pytest tests/
 Improvements to this wiki or the main README are welcome. Open a PR against the wiki repo:
 
 ```
-https://github.com/base76-research-lab/NoUse.wiki.git
+https://github.com/base76-research-lab/Nous.wiki.git
 ```
 
 ---
@@ -110,7 +110,7 @@ Questions, ideas, or just want to talk about the project?
 | 𝕏 / Twitter | [@Q_for_qualia](https://x.com/Q_for_qualia) |
 | LinkedIn | [bjornshomelab](https://www.linkedin.com/in/bjornshomelab/) |
 | Email | bjorn@base76research.com |
-| Issues | [GitHub Issues](https://github.com/base76-research-lab/NoUse/issues) |
+| Issues | [GitHub Issues](https://github.com/base76-research-lab/Nous/issues) |
 
 ---
 
@@ -122,4 +122,4 @@ Be direct and constructive. This is a research project — disagreement about me
 
 ## License
 
-All contributions are made under the [MIT License](https://github.com/base76-research-lab/NoUse/blob/main/LICENSE).
+All contributions are made under the [MIT License](https://github.com/base76-research-lab/Nous/blob/main/LICENSE).

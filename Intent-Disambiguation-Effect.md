@@ -2,7 +2,7 @@
 
 ## The core observation
 
-In our benchmark, an 8-billion parameter model with Nouse memory scored **96%** on domain-specific questions. A 70-billion parameter model without memory scored **47%**. Same questions. Same prompt format. The only variable was whether structured relational context was injected.
+In our benchmark, an 8-billion parameter model with Nous memory scored **96%** on domain-specific questions. A 70-billion parameter model without memory scored **47%**. Same questions. Same prompt format. The only variable was whether structured relational context was injected.
 
 This is not a retrieval result. It is a **disambiguation result**.
 
@@ -18,9 +18,9 @@ A large language model already contains vast amounts of general knowledge. When 
 
 A 70B model gives a reasonable neuroscience answer about memory consolidation during sleep. This is not wrong — it is drawing on real knowledge about hippocampal replay.
 
-But in the Nouse graph, `NightRun` is a specific software component — a nightly consolidation job that is *designed by analogy with* hippocampal replay. The model's general knowledge activates the wrong frame.
+But in the Nous graph, `NightRun` is a specific software component — a nightly consolidation job that is *designed by analogy with* hippocampal replay. The model's general knowledge activates the wrong frame.
 
-With Nouse context injected:
+With Nous context injected:
 
 > *"NightRun is analogous to hippocampal replay (uncertainty=0.55). NightRun modifies consolidation."*
 
@@ -33,7 +33,7 @@ The model immediately locks onto the correct frame and answers precisely.
 ```
 User question
       ↓
-Nouse graph traversal
+Nous graph traversal
       ↓
 Structured context block:
   "X [relation_type] Y (evidence=0.81)"
@@ -57,7 +57,7 @@ Large models are better at holding competing interpretations in balance — whic
 
 Small models have weaker priors overall. A precise context block overrides their uncertainty more completely. Given the right frame, they answer correctly and concisely.
 
-This explains why the 8B + Nouse result is not just better than 8B alone — it is better than 70B alone by a wide margin.
+This explains why the 8B + Nous result is not just better than 8B alone — it is better than 70B alone by a wide margin.
 
 ---
 
@@ -67,14 +67,14 @@ This explains why the 8B + Nouse result is not just better than 8B alone — it 
 
 2. **RAG is not the solution** — RAG retrieves text chunks. Chunks carry too much noise and too little structure to reliably trigger frame selection. Typed, weighted, evidence-scored relations are more efficient signals.
 
-3. **Memory compounds** — because Nouse uses Hebbian learning, the graph strengthens around the concepts you actually use. Over time, the disambiguation signal gets more precise, not less.
+3. **Memory compounds** — because Nous uses Hebbian learning, the graph strengthens around the concepts you actually use. Over time, the disambiguation signal gets more precise, not less.
 
 ---
 
 ## The hypothesis
 
 ```
-small model + Nouse[domain]  >  large model without Nouse
+small model + Nous[domain]  >  large model without Nous
 ```
 
 We have initial evidence for this in our benchmark. It needs to be tested across:

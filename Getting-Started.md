@@ -17,7 +17,7 @@ pip install nouse
 
 ## Start the daemon
 
-The Nouse daemon runs in the background, watching your files and continuously growing the knowledge graph.
+The Nous daemon runs in the background, watching your files and continuously growing the knowledge graph.
 
 ```bash
 nouse daemon start
@@ -29,7 +29,7 @@ Check that it is running:
 nouse status
 ```
 
-The graph is stored at `~/.local/share/nouse/field.kuzu`.
+The graph is stored at `~/.local/share/nouse/field.sqlite`.
 
 To have the daemon start automatically on boot (Linux):
 
@@ -57,7 +57,7 @@ print(result.strong_axioms())   # high-evidence relations only
 
 ## Inject into any LLM
 
-Nouse is provider-agnostic. You handle the LLM call — Nouse handles the memory.
+Nous is provider-agnostic. You handle the LLM call — Nous handles the memory.
 
 **OpenAI**
 ```python
