@@ -16,7 +16,7 @@ Benchmarking `Nous` with standard LLM benchmarks would be like measuring the swe
 
 Benchmarks such as MMLU, ARC, and HumanEval are valid instruments for language models. `Nous` is not merely a language model output surface. It is a persistent epistemic substrate.
 
-→ [[Benchmark]]
+→ [[The Larynx Problem]] · [[Benchmark]]
 
 ---
 
@@ -63,6 +63,7 @@ FNC-Bench is the repo's epistemic benchmark suite. It asks different questions:
 |------|-------------|
 | [[Getting Started]] | Install, daemon setup, first query |
 | [[Architecture]] | Substrate structure, memory loop, graph runtime |
+| [[The Larynx Problem]] | Why language output is not the same thing as intelligence |
 | [[Benchmark]] | Why standard LLM benchmarks do not apply to Nous |
 | [[Intent Disambiguation Effect]] | Why graph grounding changes model behavior |
 | [[Contributing]] | Ways to contribute code, docs, benchmarks, and datasets |

@@ -94,6 +94,7 @@ That is why architecture and benchmark philosophy are linked so tightly in `Nous
 
 ## Related
 
+- [[The Larynx Problem]]
 - [[Benchmark]]
 - [[Getting Started]]
 - [[Intent Disambiguation Effect]]

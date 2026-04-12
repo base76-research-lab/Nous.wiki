@@ -126,6 +126,7 @@ Results are written to `eval/fnc_bench/runs/`.
 
 ## Related
 
+- [[The Larynx Problem]]
 - [[Architecture]]
 - [[Intent Disambiguation Effect]]
 - [[Getting Started]]
