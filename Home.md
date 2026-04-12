@@ -6,7 +6,7 @@
 
 **Nous** (νοῦς, Greek: *mind* / *active intellect*) is a persistent epistemic substrate for AI.
 
-It is not just a wrapper around model output. It is a system that stores typed relations, maintains graded uncertainty, evolves structurally across time, and carries memory between interactions.
+This repository should be read as a research program with a live implementation. It is not just a wrapper around model output. It is a system that stores typed relations, maintains graded uncertainty, evolves structurally across time, and carries memory between interactions.
 
 Language models are the larynx in this picture, not the mind.
 
@@ -20,7 +20,7 @@ Benchmarks such as MMLU, ARC, and HumanEval are valid instruments for language m
 
 ---
 
-## What Nous does
+## What the artifact already contains
 
 - stores typed, evidence-scored relations instead of only text chunks
 - exposes explicit uncertainty and contradiction boundaries
@@ -30,9 +30,11 @@ Benchmarks such as MMLU, ARC, and HumanEval are valid instruments for language m
 
 ---
 
-## Current evidence
+## Reference evidence
 
-### Historical domain benchmark
+Benchmarking is instrumentation here, not the identity of the project.
+
+### Historical reference run
 
 In a documented reference run, an 8B model with `Nous`-grounded memory outperformed a 70B baseline on a domain-specific relational benchmark.
 
@@ -57,14 +59,16 @@ FNC-Bench is the repo's epistemic benchmark suite. It asks different questions:
 
 ---
 
-## Start here
+## Reading order
+
+The shortest path through the category claim and implementation is:
 
 | Page | Description |
 |------|-------------|
-| [[Getting Started]] | Install, daemon setup, first query |
-| [[Architecture]] | Substrate structure, memory loop, graph runtime |
 | [[The Larynx Problem]] | Why language output is not the same thing as intelligence |
 | [[Benchmark]] | Why standard LLM benchmarks do not apply to Nous |
+| [[Architecture]] | Substrate structure, memory loop, graph runtime |
+| [[Getting Started]] | Install, daemon setup, first query |
 | [[Intent Disambiguation Effect]] | Why graph grounding changes model behavior |
 | [[Contributing]] | Ways to contribute code, docs, benchmarks, and datasets |
 | [[FAQ]] | Common questions |
