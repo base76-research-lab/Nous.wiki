@@ -1,0 +1,27 @@
+<svg width="1200" height="360" viewBox="0 0 1200 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Nous wordmark</title>
+  <desc id="desc">A restrained Nous wordmark matching the provided logo: black Greek lettering with a muted grey AI suffix.</desc>
+  <rect width="1200" height="360" fill="transparent"/>
+
+  <g transform="translate(318 212)">
+    <text
+      x="0"
+      y="0"
+      fill="#050505"
+      font-family="'Times New Roman', 'Georgia', 'Baskerville', serif"
+      font-size="114"
+      font-weight="400"
+      letter-spacing="-1.1"
+    >νοῦς</text>
+
+    <text
+      x="206"
+      y="3"
+      fill="#C9CBD0"
+      font-family="'Times New Roman', 'Georgia', 'Baskerville', serif"
+      font-size="104"
+      font-weight="400"
+      letter-spacing="-0.5"
+    >AI</text>
+  </g>
+</svg>

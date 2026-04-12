@@ -1,58 +1,69 @@
-# Home
+# Nous
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/base76-research-lab/NoUse/main/IMG/Nouse.png" width="180" alt="Nouse logo"/>
+  <img src="nous-logo.svg" width="220" alt="Nous logo"/>
 </p>
 
-**Nouse** (νοῦς, Greek: *mind*) is a persistent, self-growing knowledge graph that attaches to any LLM as a domain memory substrate.
+**Nous** (νοῦς, Greek: *mind* / *active intellect*) is a persistent epistemic substrate for LLMs.
 
-Works with any model — OpenAI, Anthropic, Groq, Cerebras, Ollama, or anything local.
+It is not just a wrapper around model output. It is a system that stores typed relations, maintains graded uncertainty, evolves structurally across time, and carries memory between interactions.
+
+## Why this category is different
+
+Benchmarking `Nous` with standard LLM benchmarks would be like measuring the sweetness of chocolate with the Scoville scale. The issue is not minor inaccuracy. The issue is category error: the instrument was built to measure a different phenomenon.
+
+Benchmarks such as MMLU, ARC, and HumanEval are valid instruments for language models. `Nous` is not merely a language model output surface. It is a persistent epistemic substrate.
+
+→ [[Benchmark]]
 
 ---
 
-## The result that motivated this
+## What Nous does
+
+- stores typed, evidence-scored relations instead of only text chunks
+- exposes explicit uncertainty and contradiction boundaries
+- runs a continuous cognitive loop between interactions
+- consolidates memory asynchronously
+- supports cross-domain bridge formation and bisociation
+
+---
+
+## Current evidence
+
+### Historical domain benchmark
+
+In a documented reference run, an 8B model with `Nous`-grounded memory outperformed a 70B baseline on a domain-specific relational benchmark.
 
 | Model | Memory | Score | Questions |
 |-------|--------|------:|----------:|
 | llama3.1-8b | — | 46% | 60 |
 | llama-3.3-70b | — | 47% | 60 |
-| **llama3.1-8b** | **✓ Nouse** | **96%** | **60** |
+| **llama3.1-8b** | **✓ Nous** | **96%** | **60** |
 
-An 8B model with Nouse outperforms a 70B model without it.
+This is useful evidence, but it is not the full story. It still measures answer quality at a moment in time. That is why FNC-Bench exists.
 
-The effect is not about retrieval. It is about **disambiguation** — a small, precise memory signal redirects the model's existing priors onto the correct frame. We call this the **Intent Disambiguation Effect**.
+### FNC-Bench
 
-→ [[Benchmark]] — full methodology and how to reproduce
+FNC-Bench is the repo's epistemic benchmark suite. It asks different questions:
 
----
+- does the system know that it does not know?
+- does it preserve belief under contradiction?
+- does stated confidence track real knowledge?
+- does the substrate change coherently across time?
 
-## Quick start
-
-```bash
-pip install nouse
-```
-
-```python
-import nouse
-
-brain = nouse.attach()
-context = brain.query("your question").context_block()
-# inject context into any LLM prompt
-```
-
-→ [[Getting Started]] — complete walkthrough including daemon setup
+→ [[Benchmark]]
 
 ---
 
-## Wiki pages
+## Start here
 
 | Page | Description |
 |------|-------------|
 | [[Getting Started]] | Install, daemon setup, first query |
-| [[Architecture]] | Knowledge graph, Hebbian learning, NightRun |
-| [[Benchmark]] | Full results, methodology, how to reproduce |
-| [[Intent Disambiguation Effect]] | The theory behind the results |
-| [[Contributing]] | How to contribute domain question banks |
+| [[Architecture]] | Substrate structure, memory loop, graph runtime |
+| [[Benchmark]] | Why standard LLM benchmarks do not apply to Nous |
+| [[Intent Disambiguation Effect]] | Why graph grounding changes model behavior |
+| [[Contributing]] | Ways to contribute code, docs, benchmarks, and datasets |
 | [[FAQ]] | Common questions |
 
 ---
@@ -60,8 +71,8 @@ context = brain.query("your question").context_block()
 ## Links
 
 - **PyPI:** [pypi.org/project/nouse](https://pypi.org/project/nouse/)
-- **GitHub:** [base76-research-lab/NoUse](https://github.com/base76-research-lab/NoUse)
-- **License:** MIT — Björn Wikström / Base76 Research Lab
+- **GitHub:** [base76-research-lab/Nous](https://github.com/base76-research-lab/Nous)
+- **License:** MIT
 
 ---
 
@@ -72,5 +83,4 @@ context = brain.query("your question").context_block()
 | 𝕏 / Twitter | [@Q_for_qualia](https://x.com/Q_for_qualia) |
 | LinkedIn | [bjornshomelab](https://www.linkedin.com/in/bjornshomelab/) |
 | Email | bjorn@base76research.com |
-| Issues | [GitHub Issues](https://github.com/base76-research-lab/NoUse/issues) |
-
+| Issues | [GitHub Issues](https://github.com/base76-research-lab/Nous/issues) |

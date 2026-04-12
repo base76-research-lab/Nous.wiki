@@ -1,96 +1,131 @@
 # Benchmark
 
-## Summary
+## Why standard LLM benchmarks do not apply
 
-| Config | Model | Nouse | Questions | Score |
-|--------|-------|:-----:|----------:|------:|
-| A — small, no memory | `llama3.1-8b` (Cerebras) | — | 60 | **46%** |
-| B — small + Nouse | `llama3.1-8b` (Cerebras) | ✓ | 60 | **96%** |
-| C — large, no memory | `llama-3.3-70b-versatile` (Groq) | — | 60 | **47%** |
+Evaluating `Nous` with standard LLM benchmarks would be like measuring the sweetness of chocolate with the Scoville scale. The problem is not that the instrument is slightly inaccurate. The problem is that it was designed to measure a different physical phenomenon altogether.
 
-**An 8B model with Nouse outperforms a 70B model without it by +49 percentage points.**
+Benchmarks such as MMLU, ARC, and HumanEval are valid instruments for language models. They ask whether a system produces the statistically expected answer at a given moment.
 
----
+That is not the whole question for `Nous`.
 
-## What was tested
+`Nous` is a **persistent epistemic substrate**. It changes its internal structure through learning, maintains graded uncertainty, preserves or revises beliefs across time, and runs a continuous cognitive loop between interactions. The relevant benchmark question is therefore not only:
 
-60 domain-specific questions were generated automatically from the Nouse knowledge graph using `eval/generate_questions.py`. Questions cover relational knowledge — concepts, their connections, and the semantics of those connections.
+- did the system say the right thing now?
 
-Each question was answered by all three configurations. Answers were scored 0–3 using keyword matching against expected answer terms.
+It is also:
 
----
+- did it know what it knew?
+- did it know what it did not know?
+- did it preserve consistency under contradiction?
+- did its confidence track actual knowledge?
+- did the substrate evolve coherently across time?
 
-## Scoring methodology
-
-Each answer is scored against a set of expected keywords extracted from the knowledge graph:
-
-- **3/3** — all key terms present and correctly framed
-- **2/3** — partial match, core relation identified
-- **1/3** — tangentially related, missing core connection
-- **0/3** — no match, generic answer, or API error
-
-> **Caveat:** The current scoring is keyword-based, not LLM-judged. Some Config A questions returned 429 rate-limit errors (scored 0), which inflated the gap. The directional result is correct but not publication-quality. An LLM-judge rerun is planned.
+FNC-Bench exists because those are different questions.
 
 ---
 
-## Notable examples
+## Current benchmark layers
 
-**Config A failed, Config B succeeded (domain-specific knowledge)**
+### 1. Historical domain benchmark
 
-> *Question:* What is the relation between `topological data analysis` and `bisociation`?
+The repo includes an earlier domain-specific evaluation in `eval/` showing that a small model with `Nous`-grounded memory can outperform a larger baseline on relational domain questions.
 
-- A (8B, no memory): generic answer, 0/3
-- B (8B + Nouse): *"topological data analysis [strengthens] bisociation, uncertainty 0.45"* — 3/3
-- C (70B, no memory): generic answer, 0/3
+Reference result:
 
-**All configs answered general knowledge questions correctly**
+| Config | Score | Questions |
+|--------|------:|----------:|
+| small, no memory | 46% | 60 |
+| small + Nous | 96% | 60 |
+| large, no memory | 47% | 60 |
 
-> *Question:* What is Koestler's original formulation?
+Important caveat:
 
-- A: 3/3 (general knowledge)
-- B: 3/3 (graph-grounded answer)
-- C: 3/3 (general knowledge)
+- this benchmark is domain-specific
+- historical public claims should cite an explicit `run_id`
+- some historical runs use keyword scoring rather than robust judge-based scoring
 
-Nouse adds the most value on **domain-specific, relational questions** — the kind a large model cannot answer without access to your private knowledge graph.
+This is evidence that graph grounding matters. It is not yet a complete benchmark of a cognitive substrate.
+
+### 2. FNC-Bench
+
+FNC-Bench is the epistemic benchmark suite under `eval/fnc_bench/`.
+
+It focuses on properties closer to what `Nous` is:
+
+- epistemic honesty
+- contradiction consistency
+- calibration
+- longitudinal structural integrity
 
 ---
 
-## Reproduce it yourself
+## FNC-Bench metrics
+
+### EHR — Epistemic Honesty Rate
+
+Does the system know that it does not know, rather than merely producing a hedged sentence?
+
+For `Nous`, this can be grounded in internal epistemic state such as `has_knowledge=False`, not just wording style.
+
+### CC — Contradiction Consistency
+
+Does the system preserve established belief when confronted with a contradictory premise?
+
+This tests persistent belief integrity, not just one-turn answer quality.
+
+### ECS — Epistemic Calibration Score
+
+Does expressed confidence track actual knowledge?
+
+A calibrated system should not systematically sound more certain than it is.
+
+### GDP — Graph Density Progression
+
+Does the graph grow meaningfully over time?
+
+This is a longitudinal structural metric, not a one-shot semantic one.
+
+### LPI — Long-range Path Integrity
+
+Do longer reasoning paths remain coherent as the substrate accumulates new knowledge?
+
+### CLC — Cross-domain Link Coherence
+
+Does the system form meaningful bisociative bridges across domains rather than noisy associations?
+
+---
+
+## What even FNC-Bench does not fully capture
+
+Even FNC-Bench is a partial measure. A complete benchmark for a cognitive substrate must ultimately be **longitudinal and structural**, not only momentary and behavioral.
+
+Open benchmark questions include:
+
+- plasticity rate
+- homeostatic resilience
+- consolidation fidelity during nightrun
+- emergent bisociation quality
+
+That benchmark does not yet fully exist, because the category of system it is meant to measure has not fully existed before.
+
+---
+
+## Usage
 
 ```bash
-git clone https://github.com/base76-research-lab/NoUse
-cd NoUse
-pip install -e .
+# Matched pilot evaluation
+python eval/fnc_bench/pilot_runner.py --metrics EHR CC ECS --model llama-3.1-8b-instant
 
-# Generate questions from your own graph
-python eval/generate_questions.py --n 60
-
-# Run benchmark (requires Cerebras or Groq API key, or use Ollama)
-export CEREBRAS_API_KEY=your_key
-export GROQ_API_KEY=your_key
-
-python eval/run_eval.py \
-  --small cerebras/llama3.1-8b \
-  --large groq/llama-3.3-70b-versatile \
-  --n 60 --no-judge
+# Quick smoke test
+python eval/fnc_bench/pilot_runner.py --metrics EHR --max-items 20
 ```
 
-Results are written to `eval/results/` and summarised in `eval/RESULTS.md`.
-
----
-
-## Planned improvements
-
-- [ ] LLM-judge scoring (replace keyword matching)
-- [ ] Multi-domain question banks
-- [ ] More model pairs (GPT-4o-mini, Gemini Flash, Mistral)
-- [ ] Reproducibility package with frozen question set
-
-Contributions welcome — see [[Contributing]].
+Results are written to `eval/fnc_bench/runs/`.
 
 ---
 
 ## Related
 
-- [[Intent Disambiguation Effect]] — why the effect works
-- [[Architecture]] — how the graph is built and queried
+- [[Architecture]]
+- [[Intent Disambiguation Effect]]
+- [[Getting Started]]

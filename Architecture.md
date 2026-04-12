@@ -1,160 +1,99 @@
 # Architecture
 
-Nouse is built around a single idea: **relations, not chunks**.
+`Nous` is built around a simple but category-shifting idea:
 
-Most memory systems for LLMs retrieve text fragments. Nouse extracts typed, weighted, evidence-scored *connections* between concepts — and injects a compact structured context block at query time.
+**relations, evidence, and uncertainty should persist outside the transient output surface of a language model.**
 
 ---
 
-## Overview
+## High-level structure
 
-```
-Your files, conversations, research
-               ↓
-        nouse daemon
-               ↓
-     DeepDive extraction
-     (concepts + relations)
-               ↓
-      KuzuDB knowledge graph
-               ↓
-      Hebbian weight update
-               ↓
-      NightRun consolidation
-               ↓
-    brain.query() → context_block()
-               ↓
-       Any LLM prompt
+```text
+files, notes, chats, research
+            ↓
+       extraction loop
+            ↓
+ typed relations + evidence + uncertainty
+            ↓
+   local epistemic graph substrate
+            ↓
+  query / contradiction / calibration layer
+            ↓
+   grounded context for any LLM
 ```
 
 ---
 
-## Knowledge graph
+## What Nous is not
 
-The graph is stored in [KuzuDB](https://kuzudb.com/) — an embedded graph database with no external server required.
+`Nous` is not just:
 
-Each **node** is a concept (entity, idea, term) with:
-- `name` — canonical label
-- `weight` — current activation strength (Hebbian)
-- `evidence_score` — how well-supported the node is
-- `domain` — e.g. `machine_learning`, `biology`, `codebase`
+- a vector store
+- a chunk retriever
+- a session transcript cache
+- a wrapper that decorates answers after the fact
 
-Each **edge** is a typed relation between two concepts:
-- `relation_type` — e.g. `USES`, `EXTENDS`, `CONTRADICTS`, `DEPENDS_ON`
-- `weight` — edge strength, updated on each traversal
-- `evidence` — source references
+It is a persistent substrate that changes with use.
 
 ---
 
-## Daemon
+## Core properties
 
-The daemon (`nouse daemon start`) runs as a background process (systemd service on Linux).
+### 1. Typed relational memory
 
-**Responsibilities:**
-1. Watch configured sources (files, chat logs, browser bookmarks)
-2. Trigger **DeepDive** extraction on new content
-3. Run **Hebbian updates** as the graph is queried
-4. Schedule **NightRun** consolidation (default: 02:00 local time)
-5. Run **Ghost Q** to enrich weak nodes via LLM questioning
+The basic unit is not a document chunk. It is a relation between concepts, with support for:
 
-Source config: `~/.config/nouse/sources.yaml`
+- evidence
+- uncertainty
+- revision
+- contradiction handling
 
----
+### 2. Persistent epistemic state
 
-## DeepDive
+`Nous` does not only answer. It maintains an internal state that can distinguish between:
 
-When new content arrives, DeepDive runs a 5-step extraction pipeline:
+- grounded knowledge
+- weak indications
+- unresolved gaps
+- contradictory claims
 
-1. **Segment** — split content into logical units
-2. **Extract concepts** — identify named entities, ideas, terms
-3. **Extract relations** — identify typed connections between concepts
-4. **Resolve duplicates** — merge new nodes with existing graph nodes
-5. **Score evidence** — assign initial weight and evidence score
+### 3. Continuous cognitive loop
 
-DeepDive uses your configured LLM (local or API). It runs asynchronously — the daemon queues jobs and processes them in the background.
+The system is designed to live between interactions, not only during them. It can ingest, consolidate, revise, and prepare future structure asynchronously.
 
----
+### 4. Plasticity
 
-## Hebbian learning
+The substrate is intended to change as it learns. Benchmarking it therefore requires attention to how the structure evolves over time, not only to what a single answer looks like.
 
-> *"Neurons that fire together wire together."*
+### 5. Bisociation
 
-Every time a node or edge is traversed during a `brain.query()`, its weight increases. Weights decay over time if not reinforced. This means:
-
-- Concepts you work with regularly stay prominent
-- Forgotten concepts fade naturally
-- No manual curation required
-
-Weight update formula:
-
-```
-w_new = w_old + η · activation − λ · w_old
-```
-
-Where `η` is the learning rate and `λ` is the decay constant (both configurable).
+An important capability target is coherent bridge formation across domains: not only retrieving what is nearby, but discovering what becomes meaningful when distant structures connect.
 
 ---
 
-## NightRun
+## Runtime orientation
 
-NightRun is a 9-phase nightly consolidation job:
+The current repo is local-first and graph-centered.
 
-| Phase | Action |
-|-------|--------|
-| 1 | Prune edges below weight threshold |
-| 2 | Merge near-duplicate nodes |
-| 3 | Recompute evidence scores |
-| 4 | Promote high-evidence edges to axioms |
-| 5 | Demote stale axioms |
-| 6 | Rebuild domain index |
-| 7 | Compact graph storage |
-| 8 | Generate graph stats |
-| 9 | Write consolidation report |
+In practical terms, that means:
+
+- the public Python package remains `nouse`
+- the runtime graph layer is local
+- the substrate can ground multiple model providers
+- benchmark work increasingly depends on internal epistemic signals, not just response text
 
 ---
 
-## Ghost Q
+## Why the architecture matters for evaluation
 
-Ghost Q runs after NightRun. It identifies nodes with low evidence scores and generates targeted questions to a configured LLM — then injects the answers back into the graph as new relations.
+If a system's identity lies partly in how it preserves belief, consolidates memory, revises uncertainty, and changes structure across time, then a single-turn benchmark cannot fully describe it.
 
-This means the graph actively seeks to fill its own gaps overnight.
-
----
-
-## Knowledge Escalation
-
-`brain.query()` runs a 3-level escalation:
-
-| Level | Description |
-|-------|-------------|
-| 1 — Direct | Exact match on node name or alias |
-| 2 — Semantic | Weighted neighbourhood traversal |
-| 3 — Inferred | Cross-domain bridge via shared relations |
-
-The result includes confidence score and the escalation level reached.
-
----
-
-## Source layout
-
-```
-src/nouse/
-├── inject.py              # Public API: attach(), NouseBrain, Axiom, QueryResult
-├── field/
-│   └── surface.py         # KuzuDB graph interface
-├── daemon/
-│   ├── main.py            # Autonomous learning loop
-│   ├── nightrun.py        # Nightly consolidation (9 phases)
-│   ├── node_deepdive.py   # 5-step concept extraction
-│   └── ghost_q.py         # LLM-driven graph enrichment
-└── search/
-    └── escalator.py       # 3-level knowledge escalation
-```
+That is why architecture and benchmark philosophy are linked so tightly in `Nous`.
 
 ---
 
 ## Related
 
-- [[Getting Started]] — run Nouse in 3 minutes
-- [[Benchmark]] — quantified proof of the approach
-- [[Intent Disambiguation Effect]] — the theory behind the results
+- [[Benchmark]]
+- [[Getting Started]]
+- [[Intent Disambiguation Effect]]
