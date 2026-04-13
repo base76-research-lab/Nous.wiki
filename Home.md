@@ -71,6 +71,7 @@ The shortest path through the category claim and implementation is:
 | [[Getting Started]] | Install, daemon setup, first query |
 | [[Intent Disambiguation Effect]] | Why graph grounding changes model behavior |
 | [[Contributing]] | Ways to contribute code, docs, benchmarks, and datasets |
+| [[Lab Notes]] | Dated research notes, strategic documents, external communications |
 | [[FAQ]] | Common questions |
 
 ---
