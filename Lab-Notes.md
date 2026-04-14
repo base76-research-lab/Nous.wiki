@@ -10,6 +10,9 @@ These are working documents — position statements, analyses, and correspondenc
 
 | Date | Note | Link |
 |------|------|------|
+| 2026-04-14 | **Daemon Cognitive Cycle Fix** — From stuck ingestion to full bisociative discovery | [Source](https://github.com/base76-research-lab/Nous/blob/main/docs/lab-notes/2026-04-14-daemon-cognitive-cycle-fix.md) |
+| 2026-04-14 | **Language Models Are the Larynx, Not the Mind** — Substack positioning | [Source](https://github.com/base76-research-lab/Nous/blob/main/docs/lab-notes/2026-04-14-language-models-are-the-larynx-not-the-mind.md) |
+| 2026-04-14 | **Larynx Problem — Substack Positioning Draft** | [HTML](https://github.com/base76-research-lab/Nous/blob/main/docs/lab-notes/2026-04-14-larynx-problem-substack-positioning.html) · [PDF](https://github.com/base76-research-lab/Nous/blob/main/docs/lab-notes/2026-04-14-larynx-problem-substack-positioning.pdf) |
 | 2026-04-13 | **Intrinsic Drive Engine** — Architecture and first live results (D1–D6 autonomous goal system) | [Source](https://github.com/base76-research-lab/Nous/blob/main/docs/lab-notes/2026-04-13-intrinsic-drive-engine.md) |
 | 2026-04-13 | **P1-P5 Roadmap Implementation** — Contradiction detection → adaptive self-regulation | [Source](https://github.com/base76-research-lab/Nous/blob/main/docs/lab-notes/2026-04-13-p1-p5-roadmap.md) |
 | 2026-04-13 | **A Note to Google DeepMind** — On the epistemic gap in AI architectures, FNC-Bench as the right instrument | [PDF](https://github.com/base76-research-lab/Nous/blob/main/docs/lab-notes/2026-04-13-deepmind-note.pdf) · [Markdown](https://github.com/base76-research-lab/Nous/blob/main/docs/lab-notes/2026-04-13-deepmind-note.md) |
