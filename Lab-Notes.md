@@ -10,10 +10,15 @@ These are working documents — position statements, analyses, and correspondenc
 
 | Date | Note | Link |
 |------|------|------|
-| 2026-04-13 | **A Note to Google DeepMind** — On the epistemic gap in current AI architectures, why FNC-Bench measures what standard benchmarks cannot, and what an epistemic substrate provides. | [PDF in repo](https://github.com/base76-research-lab/NoUse/blob/main/docs/lab-notes/2026-04-13-deepmind-note.pdf) · [Markdown](https://github.com/base76-research-lab/NoUse/blob/main/docs/lab-notes/2026-04-13-deepmind-note.md) |
-| 2026-04-13 | DeepMind note — social draft | [Source](https://github.com/base76-research-lab/NoUse/blob/main/docs/lab-notes/2026-04-13-deepmind-note-social.md) |
-| 2026-04-11 | Core package spec | [Source](https://github.com/base76-research-lab/NoUse/blob/main/docs/lab-notes/2026-04-11-core-package.md) |
-| 2026-04-11 | Node evolves v2 | [Source](https://github.com/base76-research-lab/NoUse/blob/main/docs/lab-notes/2026-04-11-node-evolves-v2.md) |
+| 2026-04-13 | **Intrinsic Drive Engine** — Architecture and first live results (D1–D6 autonomous goal system) | [Source](https://github.com/base76-research-lab/Nous/blob/main/docs/lab-notes/2026-04-13-intrinsic-drive-engine.md) |
+| 2026-04-13 | **P1-P5 Roadmap Implementation** — Contradiction detection → adaptive self-regulation | [Source](https://github.com/base76-research-lab/Nous/blob/main/docs/lab-notes/2026-04-13-p1-p5-roadmap.md) |
+| 2026-04-13 | **A Note to Google DeepMind** — On the epistemic gap in AI architectures, FNC-Bench as the right instrument | [PDF](https://github.com/base76-research-lab/Nous/blob/main/docs/lab-notes/2026-04-13-deepmind-note.pdf) · [Markdown](https://github.com/base76-research-lab/Nous/blob/main/docs/lab-notes/2026-04-13-deepmind-note.md) |
+| 2026-04-13 | DeepMind note — social draft | [Source](https://github.com/base76-research-lab/Nous/blob/main/docs/lab-notes/2026-04-13-deepmind-note-social.md) |
+| 2026-04-12 | **Reframing as Epistemic Substrate** — From AI tool to research program | [Source](https://github.com/base76-research-lab/Nous/blob/main/docs/lab-notes/2026-04-12-reframing-epistemic-substrate.md) |
+| 2026-04-11 | **Limbic System and SemanticModulation** — Arousal-driven cognitive modulation (Fas 2.5) | [Source](https://github.com/base76-research-lab/Nous/blob/main/docs/lab-notes/2026-04-11-limbic-semantic-modulation.md) |
+| 2026-04-06 | **The Larynx Problem** — Formalizing the epistemic gap between LLMs and real understanding | [Source](https://github.com/base76-research-lab/Nous/blob/main/docs/lab-notes/2026-04-06-the-larynx-problem.md) |
+| 2026-04-05 | **KuzuDB→SQLite Migration** — Lock crashes to WAL reliability (v0.3.0) | [Source](https://github.com/base76-research-lab/Nous/blob/main/docs/lab-notes/2026-04-05-kuzudb-to-sqlite.md) |
+| 2026-04-02 | **b76→Nous Migration** — From MCP framework to standalone epistemic substrate (v0.2.0) | [Source](https://github.com/base76-research-lab/Nous/blob/main/docs/lab-notes/2026-04-02-b76-to-nous-migration.md) |
 
 ---
 
