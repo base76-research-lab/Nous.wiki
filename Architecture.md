@@ -24,6 +24,54 @@ files, notes, chats, research
 
 ---
 
+## Brain Atlas — Spatial Organization
+
+The knowledge graph is organized as a brain. Each domain is classified into one
+of 11 brain regions with 3D spatial coordinates. This is not decoration — distance
+between regions attenuates signals (volume transmission), prevents hub formation,
+and creates the conditions for bisociation.
+
+```
+Prefrontal cortex    [0, 25, 105]   — Metacognition, synthesis
+Frontal lobe         [0, 0, 85]     — Logic, decision-making
+Parietal lobe        [0, 65, 40]    — Integration, spatial reasoning
+Temporal lobe (L)    [-85, 0, 0]    — Language, semantics
+Temporal lobe (R)    [85, 0, 0]     — Creativity, music
+Occipital lobe       [0, 0, -85]    — Pattern recognition
+Hippocampus          [0, -40, 10]   — Memory, new connections
+Amygdala             [32, -52, 12]  — Emotional weighting, risk
+Cerebellum           [0, -82, -55]  — Procedural, automatic
+Brainstem            [0, -105, 0]   — Axioms, fundamentals
+Corpus callosum      [0, 0, 0]      — Cross-domain bridges
+```
+
+Signal concentration attenuates with distance: `concentration = source × e^(-d/λ)`.
+Near regions receive strong signal (reliable inference). Far regions receive
+attenuated signal (exploratory, not overwhelming). Bridge regions at intermediate
+distance receive just enough for bisociation.
+
+### Slagsida (Lopsidedness)
+
+A critical diagnostic: the distribution of concepts across brain regions. Current
+state shows 88% in Parietal + Brainstem, with Frontal, Hippocampus, and Amygdala
+critically underrepresented. This structural imbalance is the root cause of
+missing bisociation — the system can classify but cannot decide, remember, or
+assess risk.
+
+### Sweet Spot Calibration
+
+Each nervbana (domain pair) has an optimal axion density for bisociation:
+
+- **k < k_min**: isolation — no cross-domain signal propagation
+- **k_min ≤ k ≤ k_sweet**: sweet spot — bisociation emerges
+- **k > k_sweet**: rigidity — overfitting, lockup
+
+where k_min = ln(max(|A|,|B|)) and k_sweet = c × k_min (c ≈ 2.5). This is a
+Yerkes-Dodson curve for knowledge graphs: creativity is not a monotonic function
+of connectivity.
+
+---
+
 ## What Nous is not
 
 `Nous` is not just:

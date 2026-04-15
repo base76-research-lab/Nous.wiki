@@ -27,6 +27,11 @@ Benchmarks such as MMLU, ARC, and HumanEval are valid instruments for language m
 - runs a continuous cognitive loop between interactions
 - consolidates memory asynchronously
 - supports cross-domain bridge formation and bisociation
+- organizes knowledge as a brain with 11 spatial regions (brain atlas)
+- self-diagnoses structural imbalance ("slagsida") across regions
+- calibrates sweet spot between isolation and rigidity per domain pair
+- sees via camera (Occipital Lobe) and speaks via TTS (Frontal Lobe / Broca's area)
+- visualizes as a 3D brain that lights up when regions become active
 
 ---
 

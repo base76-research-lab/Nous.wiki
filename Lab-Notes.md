@@ -10,6 +10,9 @@ These are working documents — position statements, analyses, and correspondenc
 
 | Date | Note | Link |
 |------|------|------|
+| 2026-04-15 | **Brain Atlas, Slagsida & Sensorimotor Loop** — Spatial organization, lopsidedness diagnosis, sweet spot calibration, camera+speech, 3D brain visualization | [Source](https://github.com/base76-research-lab/Nous/blob/main/docs/lab-notes/2026-04-15-brain-atlas-slagsida-sensorimotor.md) |
+| 2026-04-15 | **FNC Principle: Sweet Spot Calibration** — Bisociation is not monotonic in connectivity; formalization of the autism axion density insight | [Source](https://github.com/base76-research-lab/Nous/blob/main/docs/lab-notes/2026-04-15-fnc-sweet-spot-principle.md) |
+| 2026-04-15 | **Nervbana Axion Density** — Per-domain-pair sweet spot measurement; all 200 nervbanor in isolation zone | [Source](https://github.com/base76-research-lab/Nous/blob/main/docs/lab-notes/2026-04-15-nervbana-sweet-spot.md) |
 | 2026-04-14 | **Daemon Cognitive Cycle Fix** — From stuck ingestion to full bisociative discovery | [Source](https://github.com/base76-research-lab/Nous/blob/main/docs/lab-notes/2026-04-14-daemon-cognitive-cycle-fix.md) |
 | 2026-04-14 | **Language Models Are the Larynx, Not the Mind** — Substack positioning | [Source](https://github.com/base76-research-lab/Nous/blob/main/docs/lab-notes/2026-04-14-language-models-are-the-larynx-not-the-mind.md) |
 | 2026-04-14 | **Larynx Problem — Substack Positioning Draft** | [HTML](https://github.com/base76-research-lab/Nous/blob/main/docs/lab-notes/2026-04-14-larynx-problem-substack-positioning.html) · [PDF](https://github.com/base76-research-lab/Nous/blob/main/docs/lab-notes/2026-04-14-larynx-problem-substack-positioning.pdf) |
