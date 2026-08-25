@@ -2,7 +2,10 @@
 
 Thank you for your interest in contributing to Nous.
 
-The most valuable contribution right now is **domain-specific question banks** — the benchmark needs to be validated across many domains before the Intent Disambiguation Effect can be considered well-established.
+The most valuable contribution right now is **domain-specific question banks**
+— see [`eval/RESULTS_INDEX.md`](https://github.com/base76-research-lab/Nous/blob/main/eval/RESULTS_INDEX.md)
+for why no benchmark currently demonstrates a reliability effect, and what a
+new run needs to record to change that.
 
 ---
 
@@ -65,7 +68,9 @@ python eval/run_eval.py \
 
 ### 4. Submit a pull request
 
-Include your results in `eval/RESULTS.md` and open a PR. We review all contributions.
+Open a PR with your raw run output. A maintainer reviews it and, if it meets
+the reproduction requirements, adds a line to `eval/RESULTS_INDEX.md` — no
+run is added to that file without review. We review all contributions.
 
 ---
 

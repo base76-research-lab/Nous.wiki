@@ -35,21 +35,18 @@ Benchmarks such as MMLU, ARC, and HumanEval are valid instruments for language m
 
 ---
 
-## Reference evidence
+## Evidence status
 
-Benchmarking is instrumentation here, not the identity of the project.
+Nous is a small research project, not yet a product. The question it asks:
+does a language model become more reliable if it can consult a persistent,
+structured record of what is known before it speaks?
 
-### Historical reference run
-
-In a documented reference run, an 8B model with `Nous`-grounded memory outperformed a 70B baseline on a domain-specific relational benchmark.
-
-| Model | Memory | Score | Questions |
-|-------|--------|------:|----------:|
-| llama3.1-8b | — | 46% | 60 |
-| llama-3.3-70b | — | 47% | 60 |
-| **llama3.1-8b** | **✓ Nous** | **96%** | **60** |
-
-This is useful evidence, but it is not the full story. It still measures answer quality at a moment in time. That is why FNC-Bench exists.
+**Current answer: unknown.** No complete, independently scored benchmark run
+demonstrates a reliability improvement over a bare model. The full evidence
+ledger — every saved run, its status, and what would be required for a new
+run to count as a citable claim — lives in
+[`eval/RESULTS_INDEX.md`](https://github.com/base76-research-lab/Nous/blob/main/eval/RESULTS_INDEX.md)
+in the main repo. That file is the source of truth; this wiki defers to it.
 
 ### FNC-Bench
 
@@ -74,7 +71,6 @@ The shortest path through the category claim and implementation is:
 | [[Benchmark]] | Why standard LLM benchmarks do not apply to Nous |
 | [[Architecture]] | Substrate structure, memory loop, graph runtime |
 | [[Getting Started]] | Install, daemon setup, first query |
-| [[Intent Disambiguation Effect]] | Why graph grounding changes model behavior |
 | [[Contributing]] | Ways to contribute code, docs, benchmarks, and datasets |
 | [[Lab Notes]] | Dated research notes, strategic documents, external communications |
 | [[FAQ]] | Common questions |

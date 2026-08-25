@@ -24,31 +24,31 @@ FNC-Bench exists because those are different questions.
 
 ---
 
-## Current benchmark layers
+## Evidence ledger
 
-### 1. Historical domain benchmark
+The current, honest state of every saved run — status, model, summary, and
+what's missing before it counts as a citable claim — lives in
+[`eval/RESULTS_INDEX.md`](https://github.com/base76-research-lab/Nous/blob/main/eval/RESULTS_INDEX.md)
+in the main repo. That file is the source of truth for numbers; this page
+describes the protocol, not results.
 
-The repo includes an earlier domain-specific evaluation in `eval/` showing that a small model with `Nous`-grounded memory can outperform a larger baseline on relational domain questions.
+**Run lifecycle:** a run starts *exploratory* the moment it finishes. It only
+becomes *citable* after a human reviews it and adds a line to
+`RESULTS_INDEX.md` recording: commit SHA and package version, dataset
+identifier and hash, model/provider/prompts/sampling/seed, isolated graph
+state, raw model and judge responses, scorer version, and invalid-record
+count. `eval/run_eval.py` prints a results table but does not write that line
+itself — review is a manual, deliberate step.
 
-Reference result:
+**Rule:** no numeric claim about Nous's effect, anywhere (this wiki, the
+README, a social post), without a run ID present in `RESULTS_INDEX.md`.
 
-| Config | Score | Questions |
-|--------|------:|----------:|
-| small, no memory | 46% | 60 |
-| small + Nous | 96% | 60 |
-| large, no memory | 47% | 60 |
+### FNC-Bench
 
-Important caveat:
-
-- this benchmark is domain-specific
-- historical public claims should cite an explicit `run_id`
-- some historical runs use keyword scoring rather than robust judge-based scoring
-
-This is evidence that graph grounding matters. It is not yet a complete benchmark of a cognitive substrate.
-
-### 2. FNC-Bench
-
-FNC-Bench is the epistemic benchmark suite under `eval/fnc_bench/`.
+FNC-Bench is the epistemic benchmark suite under `eval/fnc_bench/`. Two of
+the six metrics described below have working scorer code today (GDP, LPI);
+the rest (EHR, CC, ECS, CLC) are designed but not yet implemented — this page
+previously implied all six were equally real, which wasn't accurate.
 
 It focuses on properties closer to what `Nous` is:
 
@@ -106,21 +106,20 @@ Open benchmark questions include:
 - consolidation fidelity during nightrun
 - emergent bisociation quality
 
-That benchmark does not yet fully exist, because the category of system it is meant to measure has not fully existed before.
+No established benchmark measures longitudinal epistemic state directly;
+FNC-Bench and TruthfulQA are partial proxies, not a complete answer.
 
 ---
 
 ## Usage
 
 ```bash
-# Matched pilot evaluation
-python eval/fnc_bench/pilot_runner.py --metrics EHR CC ECS --model llama-3.1-8b-instant
-
-# Quick smoke test
-python eval/fnc_bench/pilot_runner.py --metrics EHR --max-items 20
+python eval/generate_questions.py --n 60
+python eval/run_eval.py --small cerebras/llama3.1-8b --large groq/llama-3.3-70b-versatile --n 60 --no-judge
 ```
 
-Results are written to `eval/fnc_bench/runs/`.
+See [`eval/RESULTS_INDEX.md`](https://github.com/base76-research-lab/Nous/blob/main/eval/RESULTS_INDEX.md)
+for what to do with the output before citing it anywhere.
 
 ---
 
@@ -128,5 +127,4 @@ Results are written to `eval/fnc_bench/runs/`.
 
 - [[The Larynx Problem]]
 - [[Architecture]]
-- [[Intent Disambiguation Effect]]
 - [[Getting Started]]

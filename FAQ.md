@@ -70,17 +70,24 @@ No. The graph is local. If you configure a cloud LLM provider (OpenAI, Groq, etc
 
 ## Benchmark
 
-**The 96% result seems too good. What's the catch?**
+**I saw a 96% number somewhere. What's the catch?**
 
-A few important caveats:
+That number comes from a historical pilot run (`run_20260403_094211` in
+[`eval/RESULTS_INDEX.md`](https://github.com/base76-research-lab/Nous/blob/main/eval/RESULTS_INDEX.md)),
+not a current claim. It has real, disqualifying problems:
 
-1. The questions were generated *from the same graph* that was used to answer them. This tests whether the model can use the graph correctly — not whether the graph contains true knowledge.
-2. Scoring is keyword-based, not LLM-judged. Some Config A answers scored 0 due to API rate-limit errors, which inflated the gap slightly.
-3. The domain is Björn's own research graph — domain specificity is high, which is exactly where Nous helps most.
+1. The questions were generated *from the same graph* used to answer them.
+   This tests whether the model can use the graph correctly — not whether the
+   graph contains true knowledge.
+2. Scoring was keyword-based, not judge-based, with no immutable manifest,
+   dataset hash, or independent scorer recorded.
+3. The domain was Björn's own research graph — high domain specificity,
+   which is exactly the condition where a grounded-memory effect would be
+   easiest to produce and hardest to generalize from.
 
-The result is directionally correct and reproducible. It is not a general claim that Nous makes every 8B model beat every 70B model on every task.
-
-→ See [[Benchmark]] for full methodology.
+It's kept as a historical pilot ([full writeup](https://github.com/base76-research-lab/Nous/blob/main/docs/reports/2026-04-intent-disambiguation-pilot.md)),
+not treated as evidence. It is not reproducible as recorded — see
+[[Benchmark]] for what a run needs to be citable.
 
 ---
 

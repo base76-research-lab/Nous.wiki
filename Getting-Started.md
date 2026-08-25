@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- Python 3.11+
+- Python 3.13+
 - Linux or macOS (Windows via WSL)
 
 ---
@@ -122,5 +122,5 @@ Opens an interactive session with memory fully loaded.
 ## Next steps
 
 - [[Architecture]] — how the knowledge graph works
-- [[Benchmark]] — reproduce the 96% result yourself
+- [[Benchmark]] — the evaluation protocol and current evidence status
 - [[Contributing]] — add your own domain question bank

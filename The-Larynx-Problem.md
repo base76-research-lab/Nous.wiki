@@ -87,5 +87,4 @@ If the Larynx Problem is real, then several things follow:
 
 - [[Benchmark]]
 - [[Architecture]]
-- [[Intent Disambiguation Effect]]
 - [[Getting Started]]
