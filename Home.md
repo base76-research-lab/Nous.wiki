@@ -91,5 +91,5 @@ The shortest path through the category claim and implementation is:
 |--|--|
 | 𝕏 / Twitter | [@Q_for_qualia](https://x.com/Q_for_qualia) |
 | LinkedIn | [bjornshomelab](https://www.linkedin.com/in/bjornshomelab/) |
-| Email | bjorn@base76research.com |
+| Email | bjorn@base76.se |
 | Issues | [GitHub Issues](https://github.com/base76-research-lab/Nous/issues) |
